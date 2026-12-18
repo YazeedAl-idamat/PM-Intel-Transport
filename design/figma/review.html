@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Intel Transport · Design review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#01201b;font:14px Arial,sans-serif;height:100dvh;background:#e5eeeb;display:flex;flex-direction:column}
+header{display:flex;align-items:center;padding:12px 18px;gap:9px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #bec9c2}
+strong{font-size:18px;letter-spacing:-.6px}#label{color:#536961;margin-inline-end:auto}select,button,a{background:#fff;color:#004936;padding:9px 14px;border-radius:10px;border:1px solid #bec9c2;font:600 14px Arial;cursor:pointer;min-height:42px;text-decoration:none;display:inline-flex;align-items:center}button{background:#00634b;color:white}#stage{flex:1;min-height:0;position:relative;margin:10px;overflow:hidden}
+#screen{position:absolute;left:50%;top:50%;box-shadow:0 12px 45px #01201b1c;transform-origin:center}
+#screen div{position:relative;box-sizing:border-box}svg{display:block}#screen [role=button]{cursor:pointer}
+#screen [role=button]:hover,#screen [role=button]:focus-visible{outline:3px solid #1e9983;outline-offset:1px;z-index:2}
+@media(max-width:820px){header{padding:6px;gap:4px;justify-content:center}#label,strong{display:none}#stage{margin:0}select,button,a{font-size:12px;padding:5px 6px;min-height:38px;max-width:44vw}}
+</style></head><body>
+<header id="kit"><strong>Intel Transport</strong><span id="label"></span>
+<select id="mode" aria-label="Role"><option value="student">Student</option><option value="driver">Driver</option><option value="admin">Admin</option></select>
+<select id="size" aria-label="Device"><option value="m">Phone</option><option value="w">Desktop</option></select>
+<select id="scene" aria-label="Screen"></select><button id="switch">العربية</button><a href="index.html" aria-label="Interactive student simulation">Student demo ↗</a></header>
+<main id="stage"><div id="screen"></div></main>
+<script src="handoff/design.js"></script></body></html>
