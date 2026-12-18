@@ -1,0 +1,28 @@
+<svg aria-hidden="true" fill="none" height="44" viewBox="0 0 260 44" width="260" xmlns="http://www.w3.org/2000/svg">
+<!-- Ground Line -->
+<line stroke="#00634B" stroke-linecap="round" stroke-width="1.2" x1="4" x2="256" y1="40" y2="40"></line>
+<!-- Left Tree -->
+<line stroke="#00634B" stroke-linecap="round" stroke-width="1.4" x1="28" x2="28" y1="40" y2="27"></line>
+<circle cx="28" cy="21" fill="#E5FFF7" r="7" stroke="#00634B" stroke-width="1.2"></circle>
+<circle cx="23" cy="24" fill="#E5FFF7" r="4.5" stroke="#00634B" stroke-width="1.2"></circle>
+<!-- Small Bush -->
+<path d="M44 40C44 36.5 47 34 50.5 34C54 34 57 36.5 57 40" stroke="#00634B" stroke-linecap="round" stroke-width="1.2"></path>
+<!-- Campus Bus (Side View) -->
+<rect fill="#FFFFFF" height="23" rx="4" stroke="#00634B" stroke-width="1.4" width="92" x="82" y="13"></rect>
+<!-- Bus Windshield & Windows -->
+<path d="M161 16H170C171.657 16 173 17.3431 173 19V25H161V16Z" fill="#DFF4E5" stroke="#00634B" stroke-width="1.2"></path>
+<rect fill="#DFF4E5" height="8" rx="1.5" stroke="#00634B" stroke-width="1.2" width="14" x="88" y="16"></rect>
+<rect fill="#DFF4E5" height="8" rx="1.5" stroke="#00634B" stroke-width="1.2" width="14" x="106" y="16"></rect>
+<rect fill="#DFF4E5" height="8" rx="1.5" stroke="#00634B" stroke-width="1.2" width="14" x="124" y="16"></rect>
+<rect fill="#DFF4E5" height="8" rx="1.5" stroke="#00634B" stroke-width="1.2" width="14" x="142" y="16"></rect>
+<!-- Bus Wheels -->
+<circle cx="102" cy="36" fill="#FFFFFF" r="4" stroke="#00634B" stroke-width="1.4"></circle>
+<circle cx="102" cy="36" fill="#00634B" r="1.2"></circle>
+<circle cx="155" cy="36" fill="#FFFFFF" r="4" stroke="#00634B" stroke-width="1.4"></circle>
+<circle cx="155" cy="36" fill="#00634B" r="1.2"></circle>
+<!-- Right Trees -->
+<line stroke="#00634B" stroke-linecap="round" stroke-width="1.4" x1="214" x2="214" y1="40" y2="25"></line>
+<circle cx="214" cy="19" fill="#E5FFF7" r="7.5" stroke="#00634B" stroke-width="1.2"></circle>
+<line stroke="#00634B" stroke-linecap="round" stroke-width="1.3" x1="234" x2="234" y1="40" y2="30"></line>
+<circle cx="234" cy="25" fill="#E5FFF7" r="5.5" stroke="#00634B" stroke-width="1.2"></circle>
+</svg>

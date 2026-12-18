@@ -1,0 +1,119 @@
+<svg aria-label="رسم توضيحي لحافلة الجامعة الأردنية وهي تقترب من بوابة الحرم الجامعي" preserveAspectRatio="xMidYMid slice" role="img" viewBox="0 0 1100 900" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="skyGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#F7F4EA"></stop>
+<stop offset="65%" stop-color="#EFECE0"></stop>
+<stop offset="100%" stop-color="#E3ECE2"></stop>
+</linearGradient>
+<linearGradient id="hillBack" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#DDE9DF"></stop>
+<stop offset="100%" stop-color="#CFE0D2"></stop>
+</linearGradient>
+<linearGradient id="hillMid" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#C8DDD0"></stop>
+<stop offset="100%" stop-color="#B8D2C2"></stop>
+</linearGradient>
+<linearGradient id="roadGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#E5E1D5"></stop>
+<stop offset="100%" stop-color="#D7D2C4"></stop>
+</linearGradient>
+</defs>
+<!-- Warm Sky -->
+<rect fill="url(#skyGrad)" height="900" width="1100"></rect>
+<!-- Small Sun -->
+<circle cx="840" cy="175" fill="#FFB632" opacity="0.92" r="46"></circle>
+<circle cx="840" cy="175" fill="#FFB632" opacity="0.16" r="72"></circle>
+<!-- Gentle Amman Hills -->
+<path d="M0 500 Q240 410 520 470 T1100 440 L1100 900 L0 900 Z" fill="url(#hillBack)"></path>
+<path d="M0 560 Q320 490 660 545 T1100 515 L1100 900 L0 900 Z" fill="url(#hillMid)"></path>
+<!-- Distant Campus Buildings & Stone Silhouettes -->
+<g fill="#E9E3D3" opacity="0.75">
+<rect height="55" rx="2" width="90" x="110" y="455"></rect>
+<rect height="75" rx="2" width="120" x="215" y="435"></rect>
+<rect height="65" rx="2" width="110" x="740" y="445"></rect>
+<rect height="45" rx="2" width="85" x="865" y="465"></rect>
+</g>
+<!-- Limestone Campus Gate & Stone Arches -->
+<g id="campus-gate">
+<!-- Main Gate Wall Left & Right -->
+<rect fill="#EAE3D2" height="250" stroke="#D5CCB8" stroke-width="2" width="190" x="85" y="340"></rect>
+<rect fill="#EAE3D2" height="250" stroke="#D5CCB8" stroke-width="2" width="190" x="525" y="340"></rect>
+<!-- Gate Pillars -->
+<rect fill="#DFD6C3" height="295" stroke="#C9BFA9" stroke-width="2" width="44" x="255" y="295"></rect>
+<rect fill="#DFD6C3" height="295" stroke="#C9BFA9" stroke-width="2" width="44" x="501" y="295"></rect>
+<!-- Central Archway -->
+<path d="M299 315 L501 315 L501 590 L465 590 L465 445 A65 65 0 0 0 335 445 L335 590 L299 590 Z" fill="#E5DEC9" stroke="#C9BFA9" stroke-width="2"></path>
+<!-- Inner Arch Shadow -->
+<path d="M335 445 A65 65 0 0 1 465 445 L465 590 L335 590 Z" fill="#C7D6C8" opacity="0.55"></path>
+<!-- Side Arches -->
+<path d="M125 590 L125 460 A45 45 0 0 1 215 460 L215 590 Z" fill="#CFD9CE"></path>
+<path d="M585 590 L585 460 A45 45 0 0 1 675 460 L675 590 Z" fill="#CFD9CE"></path>
+<!-- Architectural Cornice / Top Trim -->
+<rect fill="#D7CEBA" height="14" rx="2" width="210" x="75" y="328"></rect>
+<rect fill="#D7CEBA" height="14" rx="2" width="210" x="515" y="328"></rect>
+<rect fill="#D7CEBA" height="16" rx="2" width="306" x="247" y="285"></rect>
+</g>
+<!-- Ground & Campus Plaza -->
+<rect fill="#E6E2D6" height="310" width="1100" x="0" y="590"></rect>
+<!-- Sweeping Campus Road -->
+<path d="M320 590 L480 590 L980 900 L40 900 Z" fill="url(#roadGrad)"></path>
+<!-- Road Curb -->
+<path d="M320 590 L40 900" stroke="#C6C0B0" stroke-width="4"></path>
+<path d="M480 590 L980 900" stroke="#C6C0B0" stroke-width="4"></path>
+<!-- Dashed Center Line -->
+<line opacity="0.85" stroke="#F8F9F4" stroke-dasharray="22 18" stroke-width="5" x1="400" x2="500" y1="610" y2="880"></line>
+<!-- Tall Dark Cypress Trees (Left & Right) -->
+<g id="cypress-trees">
+<!-- Left Cypresses -->
+<path d="M72 590 C54 490 58 360 80 280 C102 360 106 490 88 590 Z" fill="#133D32"></path>
+<path d="M138 590 C124 510 128 410 144 350 C160 410 164 510 150 590 Z" fill="#1B4D3E"></path>
+<!-- Right Cypresses -->
+<path d="M775 590 C755 480 760 330 785 245 C810 330 815 480 795 590 Z" fill="#133D32"></path>
+<path d="M855 590 C840 500 844 390 862 325 C880 390 884 500 869 590 Z" fill="#1B4D3E"></path>
+<path d="M945 590 C928 485 932 355 954 275 C976 355 980 485 963 590 Z" fill="#0F3329"></path>
+</g>
+<!-- Long Soft Shadows -->
+<g fill="#102F29" opacity="0.09">
+<polygon points="88,590 280,665 250,675 72,590"></polygon>
+<polygon points="795,590 1020,680 990,695 775,590"></polygon>
+<polygon points="869,590 1060,665 1040,678 855,590"></polygon>
+<!-- Bus Shadow -->
+<ellipse cx="535" cy="768" rx="235" ry="28"></ellipse>
+</g>
+<!-- University Shuttle Bus (Entire Bus in View, Green #00634B & Ivory, Golden #FFB632 Line 01) -->
+<g id="shuttle-bus" transform="translate(275, 520)">
+<!-- Main Bus Body (Ivory Upper + Pine Green Lower) -->
+<rect fill="#F8F9F4" height="190" rx="26" stroke="#102F29" stroke-width="3" width="460" x="20" y="20"></rect>
+<!-- Pine Green Lower Body -->
+<path d="M20 120 L480 120 L480 184 Q480 210 454 210 L46 210 Q20 210 20 184 Z" fill="#00634B"></path>
+<!-- Accent Stripe -->
+<rect fill="#FFB632" height="8" width="460" x="20" y="114"></rect>
+<!-- Roof AC Unit -->
+<rect fill="#E5E1D5" height="14" rx="6" stroke="#102F29" stroke-width="2" width="180" x="130" y="6"></rect>
+<!-- Windshield (Front Left-facing / Three-quarter) -->
+<path d="M28 42 Q28 32 42 32 L120 32 L120 106 L28 106 Z" fill="#C9E3DC" stroke="#102F29" stroke-width="2.5"></path>
+<!-- Side Windows -->
+<rect fill="#C9E3DC" height="68" rx="6" stroke="#102F29" stroke-width="2.5" width="76" x="134" y="36"></rect>
+<rect fill="#C9E3DC" height="68" rx="6" stroke="#102F29" stroke-width="2.5" width="76" x="222" y="36"></rect>
+<rect fill="#C9E3DC" height="68" rx="6" stroke="#102F29" stroke-width="2.5" width="76" x="310" y="36"></rect>
+<rect fill="#C9E3DC" height="68" rx="8" stroke="#102F29" stroke-width="2.5" width="64" x="398" y="36"></rect>
+<!-- Window Glare Highlights -->
+<line opacity="0.55" stroke="#FFFFFF" stroke-width="3" x1="45" x2="72" y1="45" y2="95"></line>
+<line opacity="0.45" stroke="#FFFFFF" stroke-width="3" x1="150" x2="175" y1="45" y2="95"></line>
+<line opacity="0.45" stroke="#FFFFFF" stroke-width="3" x1="238" x2="263" y1="45" y2="95"></line>
+<!-- Golden Line Number Badge "01" -->
+<rect fill="#FFB632" height="32" rx="8" stroke="#102F29" stroke-width="2" width="54" x="38" y="132"></rect>
+<text fill="#102F29" font-family="DM Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="65" y="155">01</text>
+<!-- Headlight -->
+<rect fill="#FFB632" height="14" rx="4" stroke="#102F29" stroke-width="1.5" width="22" x="24" y="172"></rect>
+<!-- Wheels -->
+<g>
+<circle cx="128" cy="212" fill="#102F29" r="34"></circle>
+<circle cx="128" cy="212" fill="#E5E1D5" r="18"></circle>
+<circle cx="128" cy="212" fill="#102F29" r="6"></circle>
+<circle cx="386" cy="212" fill="#102F29" r="34"></circle>
+<circle cx="386" cy="212" fill="#E5E1D5" r="18"></circle>
+<circle cx="386" cy="212" fill="#102F29" r="6"></circle>
+</g>
+</g>
+</svg>

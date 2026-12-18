@@ -1,0 +1,44 @@
+<svg aria-hidden="true" fill="none" viewBox="0 0 390 104" xmlns="http://www.w3.org/2000/svg">
+<!-- Warm Sun -->
+<circle cx="334" cy="28" fill="#FFB632" r="13"></circle>
+<!-- Limestone Campus Buildings (Amman) -->
+<rect fill="#F2EFE4" height="50" rx="2" width="54" x="28" y="42"></rect>
+<rect fill="#D5D0BE" height="10" rx="1" width="8" x="36" y="52"></rect>
+<rect fill="#D5D0BE" height="10" rx="1" width="8" x="50" y="52"></rect>
+<rect fill="#D5D0BE" height="10" rx="1" width="8" x="64" y="52"></rect>
+<rect fill="#D5D0BE" height="10" rx="1" width="8" x="36" y="68"></rect>
+<rect fill="#D5D0BE" height="10" rx="1" width="8" x="50" y="68"></rect>
+<rect fill="#EAE6D7" height="62" rx="2" width="70" x="92" y="30"></rect>
+<rect fill="#CFC9B5" height="12" rx="1" width="10" x="102" y="40"></rect>
+<rect fill="#CFC9B5" height="12" rx="1" width="10" x="122" y="40"></rect>
+<rect fill="#CFC9B5" height="12" rx="1" width="10" x="142" y="40"></rect>
+<rect fill="#CFC9B5" height="12" rx="1" width="10" x="102" y="60"></rect>
+<rect fill="#CFC9B5" height="12" rx="1" width="10" x="122" y="60"></rect>
+<rect fill="#CFC9B5" height="12" rx="1" width="10" x="142" y="60"></rect>
+<rect fill="#F2EFE4" height="54" rx="2" width="62" x="248" y="38"></rect>
+<rect fill="#D5D0BE" height="11" rx="1" width="9" x="258" y="48"></rect>
+<rect fill="#D5D0BE" height="11" rx="1" width="9" x="275" y="48"></rect>
+<rect fill="#D5D0BE" height="11" rx="1" width="9" x="292" y="48"></rect>
+<!-- Cypress Trees -->
+<path d="M18 92C18 92 12 64 18 46C24 64 18 92 18 92Z" fill="#00634B"></path>
+<rect fill="#102F29" height="8" width="2" x="17" y="84"></rect>
+<path d="M178 92C178 92 170 58 178 36C186 58 178 92 178 92Z" fill="#00634B"></path>
+<rect fill="#102F29" height="10" width="2" x="177" y="82"></rect>
+<path d="M360 92C360 92 353 62 360 44C367 62 360 92 360 92Z" fill="#00634B"></path>
+<rect fill="#102F29" height="8" width="2" x="359" y="84"></rect>
+<!-- Ground Line -->
+<rect fill="#D3E8D9" height="12" width="390" x="0" y="92"></rect>
+<!-- Shuttle Bus -->
+<rect fill="#00634B" height="34" rx="6" width="96" x="196" y="54"></rect>
+<rect fill="#F8F9F4" height="6" width="96" x="196" y="76"></rect>
+<!-- Bus Windows -->
+<rect fill="#F8F9F4" height="12" rx="2" width="16" x="204" y="60"></rect>
+<rect fill="#F8F9F4" height="12" rx="2" width="16" x="224" y="60"></rect>
+<rect fill="#F8F9F4" height="12" rx="2" width="16" x="244" y="60"></rect>
+<rect fill="#F8F9F4" height="14" rx="2" width="22" x="264" y="60"></rect>
+<!-- Bus Wheels -->
+<circle cx="218" cy="88" fill="#102F29" r="7"></circle>
+<circle cx="218" cy="88" fill="#F8F9F4" r="3"></circle>
+<circle cx="270" cy="88" fill="#102F29" r="7"></circle>
+<circle cx="270" cy="88" fill="#F8F9F4" r="3"></circle>
+</svg>
