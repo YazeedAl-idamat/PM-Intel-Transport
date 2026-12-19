@@ -41,3 +41,8 @@ class TripCreate(BaseModel):
     driver_id: UUID | None = None
     departure_at: datetime
     status: str = Field(default="planned", pattern="^(planned|active|completed|cancelled)$")
+
+class TripUpdate(BaseModel):
+    driver_id: UUID | None = None
+    departure_at: datetime
+    status: str = Field(pattern="^(planned|active|completed|cancelled)$")

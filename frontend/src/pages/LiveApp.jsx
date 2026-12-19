@@ -2,6 +2,8 @@ import React, {useCallback,useEffect,useMemo,useState} from 'react';
 import {api,saveSession,session} from '../services/api';
 import {Icon} from '../components/Icon';
 import {LiveMap} from '../components/LiveMap';
+import {ManagementEditor} from '../components/ManagementEditor';
+import {TripEditor} from '../components/TripEditor';
 
 export default function LiveApp() {
   const [lang,setLang] = useState(() => localStorage.getItem('campusflow-lang') || 'en');
@@ -11,6 +13,7 @@ export default function LiveApp() {
   const [tripId,setTripId] = useState('');
   const [origin,setOrigin] = useState('');
   const [location,setLocation] = useState(null);
+  const [eta,setEta] = useState(null);
   const [page,setPage] = useState('map');
   const [register,setRegister] = useState(false);
   const [message,setMessage] = useState('');
@@ -49,6 +52,13 @@ export default function LiveApp() {
     poll();const timer = setInterval(poll,10000);
     return () => {active = false;clearInterval(timer);};
   },[profile,tripId]);
+  useEffect(() => {
+    setEta(null);
+    if (!tripId || !origin || !location) return;
+    let active = true;
+    api('/trips/'+tripId+'/eta/'+origin).then(x => {if(active) setEta(x);}).catch(() => {});
+    return () => {active = false;};
+  },[tripId,origin,location]);
   useEffect(() => {
     if (!sharing || !tripId) return;
     if (!navigator.geolocation) {setMessage('Geolocation unavailable.');setSharing(false);return;}
@@ -131,6 +141,7 @@ export default function LiveApp() {
           <ol className="timeline">{stops.map(s => <li key={s.id}><button className={'stop '+(origin === s.id ? 'selected' : '')} onClick={() => setOrigin(s.id)}>{s.name}</button></li>)}</ol>
           {profile.role === 'student' && <button className="primary" disabled={busy || !origin || origin === stops.at(-1)?.id || !remaining}
             onClick={reserve}>{t('Reserve a seat','احجز مقعدًا')}</button>}
+          {eta && <p className="muted">{t('Estimated arrival at selected stop','الوصول المتوقع للمحطة المختارة')}: {eta.minutes} {t('min','د')} · {t('straight-line estimate','تقدير بخط مستقيم')}</p>}
           <p className="muted">{location ? t('Last location: ','آخر موقع: ')+new Date(location.recorded_at).toLocaleString(lang) : t('No GPS location available.','لا يتوفر موقع GPS.')}</p>
         </> : <p className="muted">{t('No trips have been created yet.','لم يتم إنشاء رحلات بعد.')}</p>}
       </section><LiveMap stops={stops} location={location}/>
@@ -163,9 +174,13 @@ export default function LiveApp() {
             <input name="departure" type="datetime-local" required/><select name="status"><option value="planned">Planned</option><option value="active">Active</option></select></>}
           <button className="primary" disabled={busy}>{t('Create','إنشاء')}</button>
         </form></section>)}</div>
+      <TripEditor trips={data.trips} t={t} onSaved={async () => {await load();setMessage(t('Trip saved.','تم حفظ الرحلة.'));}} onError={setMessage}/>
+      <ManagementEditor data={data} t={t} onSaved={async () => {await load();setMessage(t('Changes saved.','تم حفظ التغييرات.'));}} onError={setMessage}/>
       <button className="outline" onClick={() => action(load)}>{t('Refresh data','تحديث البيانات')}</button>
     </main>}
     </>}
   </>;
 }
+
+
 

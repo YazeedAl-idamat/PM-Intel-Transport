@@ -5,7 +5,7 @@ from app.routers.api import router
 
 app = FastAPI(title="Intel Transport API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().frontend_origins,
-                   allow_credentials=False, allow_methods=["GET", "POST", "DELETE"],
+                   allow_credentials=False, allow_methods=["GET", "POST", "DELETE", "PATCH"],
                    allow_headers=["Authorization", "Content-Type"])
 app.include_router(router)
 
@@ -22,3 +22,4 @@ from fastapi.staticfiles import StaticFiles
 static_dir = os.environ.get("STATIC_DIR")
 if static_dir and Path(static_dir).is_dir():
     app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")
+

@@ -138,3 +138,64 @@ async def create_trip(body: dict, token: str = Depends(access_token)):
 @router.get("/buses")
 async def buses(token: str = Depends(access_token)):
     return await supabase_request("GET", "/rest/v1/buses", token)
+
+@router.get("/trips/{trip_id}/eta/{stop_id}")
+async def eta(trip_id: UUID, stop_id: UUID, token: str = Depends(access_token)):
+    from app.services.eta import estimate_arrival
+    trip = await supabase_request("GET", "/rest/v1/trips", token, params={
+        "id": "eq." + str(trip_id), "select": "route_id"
+    })
+    if not trip:
+        raise HTTPException(404, "Trip not found")
+    stops = await supabase_request("GET", "/rest/v1/route_stops", token, params={
+        "route_id": "eq." + trip[0]["route_id"], "stop_id": "eq." + str(stop_id), "select": "stops(*)"
+    })
+    if not stops:
+        raise HTTPException(404, "Stop is not on this route")
+    location = await latest_location(trip_id, token)
+    return estimate_arrival(location, stops[0]["stops"])
+
+@router.patch("/buses/{bus_id}")
+async def update_bus(bus_id: UUID, body: BusCreate, token: str = Depends(access_token)):
+    return await supabase_request("PATCH", "/rest/v1/buses", token,
+                                  params={"id": "eq." + str(bus_id)}, json=body.model_dump(mode="json"),
+                                  headers={"Prefer": "return=representation"})
+
+
+@router.patch("/stops/{stop_id}")
+async def update_stop(stop_id: UUID, body: dict, token: str = Depends(access_token)):
+    from app.schemas.api import StopCreate
+    try:
+        stop = StopCreate.model_validate(body)
+    except ValueError:
+        raise HTTPException(422, "Invalid stop")
+    return await supabase_request("PATCH", "/rest/v1/stops", token,
+                                  params={"id": "eq." + str(stop_id)}, json=stop.model_dump(mode="json"),
+                                  headers={"Prefer": "return=representation"})
+
+
+@router.patch("/routes/{route_id}")
+async def update_route(route_id: UUID, body: dict, token: str = Depends(access_token)):
+    name = body.get("name")
+    if not isinstance(name, str) or not 1 <= len(name.strip()) <= 120:
+        raise HTTPException(422, "Invalid route name")
+    return await supabase_request("PATCH", "/rest/v1/routes", token,
+                                  params={"id": "eq." + str(route_id)}, json={"name": name.strip()},
+                                  headers={"Prefer": "return=representation"})
+
+@router.get("/drivers")
+async def drivers(token: str = Depends(access_token)):
+    return await supabase_request("GET", "/rest/v1/profiles", token,
+                                  params={"role": "eq.driver", "select": "id,role"})
+
+
+@router.patch("/trips/{trip_id}")
+async def update_trip(trip_id: UUID, body: dict, token: str = Depends(access_token)):
+    from app.schemas.api import TripUpdate
+    try:
+        trip = TripUpdate.model_validate(body)
+    except ValueError:
+        raise HTTPException(422, "Invalid trip")
+    return await supabase_request("PATCH", "/rest/v1/trips", token,
+                                  params={"id": "eq." + str(trip_id)}, json=trip.model_dump(mode="json"),
+                                  headers={"Prefer": "return=representation"})
