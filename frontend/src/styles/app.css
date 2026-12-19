@@ -9,3 +9,4 @@
 @media(max-width:640px){.map-layout>.map-wrap{order:-1;min-height:310px}.map-switch{bottom:10px;inset-inline-start:10px}.map-caption{inset-inline-start:48px}}
 .edit-stops{padding-inline-start:24px;margin:0;max-height:32vh;overflow:auto}.edit-stops li{padding:2px 0}.edit-stops li span{display:inline-block;width:calc(100% - 120px)}.edit-stops button{min-width:36px;min-height:36px}
 .dialog{max-height:90dvh;overflow:auto}
+.auth-form{display:flex;flex-direction:column;gap:10px;width:100%}.auth-form .field{margin:0}.auth-form>input,.auth-form>select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:9px;background:white;width:100%}

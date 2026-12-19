@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: intel-transport-campusflow
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: Yazeed
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        value: https://yhrlhzevcxzivtxhhrlz.supabase.co
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false

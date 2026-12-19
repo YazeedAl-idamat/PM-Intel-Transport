@@ -1,34 +1,28 @@
 # CampusFlow frontend
 
-React and Vite implementation of the Intel Transport Phase 2 interface.
+React, Vite and Leaflet interface connected to the FastAPI backend.
 
-## Run locally
+## Run
 
-Install Node.js 20.19+ or 22.12+, then run the following from this folder.
+From the frontend folder
 
-```sh
+```powershell
 npm ci
+Copy-Item .env.example .env
 npm run dev
 ```
 
-Open the local URL printed by Vite. For a production build run `npm run build`, then `npm run preview` to preview it.
+Keep the backend running on http://127.0.0.1:8000. Override VITE_API_BASE_URL in .env if needed. Open http://localhost:5173.
 
-## Features
+Register a student account and confirm the email if Supabase requires confirmation. Sign in to view trips and reserve seats. The database starts empty. A trusted administrator must assign an admin role in profiles before using the management screen to create buses, stops, routes and trips. Driver roles and trip assignments are also managed by a trusted administrator.
 
-- English and Arabic with right-to-left layout
-- Responsive student map, route search, stop selection, estimated arrival and seat availability
-- Local demonstration sign-in, reservation confirmation and cancellation
-- Driver location permission and browser GPS controls
-- Demo fleet capacity and route-stop management
-- Leaflet street map with OpenStreetMap attribution and an offline diagram view
+GPS is shared only when an assigned driver starts sharing for an active trip. Browser geolocation requires permission and a secure context or localhost. The map polls the latest location every ten seconds. ETA calculation remains pending.
 
-## Integration status
+## Verification
 
-The application currently uses sample routes, stops, ETAs and capacities. The map coordinates and bus position are illustrative. Street tiles require internet access. Reservations and language preference are saved in browser local storage. Demo sign-in provides no authentication or authorization. Driver coordinates stay in browser memory and are not transmitted.
+```powershell
+npm run build
+npm test
+```
 
-Connect these screens to the FastAPI service before deployment. Server-side authentication, role authorization, atomic capacity checks and reservation persistence are required. GPS updates and ETA calculations must also come from the backend. The admin edits currently last for the current page session.
-
-No Supabase credentials belong in the frontend. The FastAPI service should own database access.
-
-
-Run the local unit tests with `npm test`. These cover sample seat counts, duplicate reservations and invalid boarding stops. Browser and end-to-end tests remain to be completed.
+The previous local prototype remains in src/pages/App.jsx for design reference. The application entry point uses LiveApp.jsx.
