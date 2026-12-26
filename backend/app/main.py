@@ -2,8 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.routers.api import router
+from app.database import database_lifespan
 
-app = FastAPI(title="Intel Transport API", version="0.1.0")
+app = FastAPI(title="Intel Transport API", version="0.1.0", lifespan=database_lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().frontend_origins,
                    allow_credentials=False, allow_methods=["GET", "POST", "DELETE", "PATCH"],
                    allow_headers=["Authorization", "Content-Type"])
