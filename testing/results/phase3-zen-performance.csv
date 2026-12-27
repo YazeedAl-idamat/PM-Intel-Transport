@@ -1,0 +1,14 @@
+measurement,sample,value_ms,target_ms,status,method,limitations
+Warm sign-in page load,1,759,3000,PASS,Zen Network panel load event,Service awake; cache enabled; no throttling; not authenticated dashboard readiness
+Warm sign-in page load,2,425,3000,PASS,Zen Network panel load event,Service awake; cache enabled; no throttling; not authenticated dashboard readiness
+Warm sign-in page load,3,422,3000,PASS,Zen Network panel load event,Service awake; cache enabled; no throttling; not authenticated dashboard readiness
+Cold service startup,1,26000,3000,FAIL,Render interstitial timestamps,Lower bound only; application still loading at 26 seconds
+Successful reservation POST,1,824,2000,PASS,Zen Network Timings; HTTP 201; waiting 824 ms and other displayed phases 0 ms,Single request; rounded panel values; excludes follow-up UI refresh
+Duplicate reservation POST,1,1270,2000,PASS,Zen Network Timings; HTTP 409,Rejected booking; not successful booking performance
+Cancellation DELETE,1,869,,OBSERVED,Zen Network server response warning; HTTP 200,Server wait only; not full user interaction duration
+Reservation list GET after cancellation,1,7810,,SLOW,Zen Network server response warning; HTTP 200,Server wait only; one slow sample
+Reservation list GET after rebooking,1,1100,,OBSERVED,Zen Network server response warning; HTTP 200,Server wait only
+Post-fix warm sign-in page load,1,698,3000,PASS,Zen Network panel after 0ff10ba,DOMContentLoaded 268 ms; warm request
+Post-fix duplicate reservation POST,1,882,2000,PASS,Zen Network panel; HTTP 409,Specific duplicate message displayed
+Post-fix cancellation DELETE,1,714,,OBSERVED,Zen Network panel; HTTP 200,Translated cancellation notification displayed
+Post-fix successful reservation POST,1,1030,2000,PASS,Zen Network panel; HTTP 201,Translated confirmation displayed
