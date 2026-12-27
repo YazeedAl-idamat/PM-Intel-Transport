@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { localizeMessage, reservationStatus } from "../src/services/messages.js";
 import { applyBooking } from "../src/services/bookings.js";
 
@@ -26,4 +27,9 @@ test("committed booking and cancellation update one record and release one seat"
   assert.equal(cancelled.availability[0].available, 3);
   assert.equal(cancelled.bookings[0].status, "cancelled");
   assert.equal(applyBooking(cancelled, cancelled.bookings[0]).availability[0].available, 3);
+});
+
+test("map layout keeps Leaflet canvas independent of page direction", () => {
+  const css = fs.readFileSync(new URL("../src/styles/app.css", import.meta.url), "utf8");
+  assert.match(css, /\.map-panel[\s\S]*direction:\s*ltr/);
 });
