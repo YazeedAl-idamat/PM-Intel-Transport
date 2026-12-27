@@ -12,11 +12,11 @@ export function LiveMap({ stops, location }) {
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
-    const points = stops
+    const routePoints = stops
       .filter((s) => s.latitude != null && s.longitude != null)
       .map((s) => [s.latitude, s.longitude]);
-    if (points.length) {
-      L.polyline(points, { color: "#00634b", weight: 5 }).addTo(map);
+    if (routePoints.length) {
+      L.polyline(routePoints, { color: "#00634b", weight: 5 }).addTo(map);
       stops
         .filter((s) => s.latitude != null && s.longitude != null)
         .forEach((s) => {
@@ -32,9 +32,15 @@ export function LiveMap({ stops, location }) {
             .bindTooltip(label);
         });
     }
-    if (location) points.push([location.latitude, location.longitude]);
-    if (points.length)
-      map.fitBounds(L.latLngBounds(points), { padding: [35, 35], maxZoom: 17 });
+    // Keep the viewport focused on the planned UJ route. A stale or distant
+    // GPS reading should not pull the whole map away from both route roads.
+    const viewportPoints = routePoints.length
+      ? routePoints
+      : location
+        ? [[location.latitude, location.longitude]]
+        : [];
+    if (viewportPoints.length)
+      map.fitBounds(L.latLngBounds(viewportPoints), { padding: [35, 35], maxZoom: 17 });
     if (location)
       L.circleMarker([location.latitude, location.longitude], {
         radius: 12,
